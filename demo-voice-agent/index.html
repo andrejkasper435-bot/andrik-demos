@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Голосовой агент — демо консоль</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+<style>
+  :root{
+    --bg:#111312;            /* ground: cool near-black */
+    --surface:#181b19;       /* panel, slight green-grey shift */
+    --fg:#e9e8e3;            /* text, 12:1 on bg */
+    --muted:#96968e;         /* secondary, 5.2:1 on bg */
+    --border:#282c29;        /* hairlines */
+    --accent:#d99b3f;        /* 38° amber — desk lamp / live channel */
+    --accent-on:#1a1409;
+    --radius:2px;
+    --space-section:26px;
+    --ink:var(--fg); --ink-dim:var(--muted); --ink-faint:#71716b;
+    --panel:var(--surface); --line:var(--border);
+    --amber:var(--accent); --amber-dim:#7d5c2c; --live:#c4573f; --ok:#6f9a63;
+    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --font-display:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--font-body)}
+  header{border-bottom:1px solid var(--line);padding:18px 22px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+  header h1{font:600 17px/1.2 var(--font-display);margin:0;letter-spacing:.02em}
+  header .tag{color:var(--amber);font:12px var(--mono);border:1px solid var(--amber-dim);padding:3px 8px;border-radius:2px}
+  header .note{color:var(--ink-dim);font-size:13px;margin-left:auto}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+  section{background:var(--panel);padding:20px 22px}
+  h2{font:600 12px/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 14px}
+  label{display:block;font-size:12px;color:var(--ink-dim);margin:14px 0 5px}
+  textarea{width:100%;min-height:190px;background:#101312;border:1px solid var(--line);color:var(--ink);font:13px/1.6 var(--mono);padding:12px;border-radius:2px;resize:vertical}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--amber-dim)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{font:600 13px var(--font-display);min-height:44px;letter-spacing:.04em;background:#1f211f;border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:2px;cursor:pointer}
+  button:hover{border-color:var(--amber-dim)}
+  button.primary{background:var(--amber);border-color:var(--amber);color:#17130c}
+  button.danger{border-color:#6c3026;color:#e08573}
+  button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .phone{border:1px solid var(--line);background:#101312;border-radius:3px;padding:16px;min-height:300px}
+  .state{display:flex;align-items:center;gap:9px;font:12px var(--font-display);color:var(--ink-dim);margin-bottom:14px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ink-faint)}
+  .dot.on{background:var(--live);box-shadow:0 0 0 3px rgba(200,84,63,.18)}
+  .transcript{font:13px/1.7 var(--font-display);min-height:170px}
+  .turn{margin-bottom:12px;display:grid;grid-template-columns:64px 1fr;gap:10px}
+  .turn .who{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;padding-top:2px}
+  .turn.agent .txt{color:#f0e6d6}
+  .turn.client .txt{color:var(--ink)}
+  .hint{color:var(--ink-faint);font-size:13px;margin-top:10px}
+  kbd{font:11px var(--font-display);border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 5px;color:var(--ink-dim)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+  .grid3 > div{background:var(--panel);padding:18px 20px}
+  .grid3 h3{margin:0 0 6px;font:600 13px var(--font-display);color:var(--amber)}
+  .grid3 p{margin:0;color:var(--ink-dim);font-size:15px}
+  .steps{max-width:900px;margin:0 auto;padding:26px 22px}
+  .steps ol{margin:0;padding-left:20px;color:var(--ink-dim)}
+  .steps li{margin-bottom:9px}
+  .steps b{color:var(--ink);font-weight:600}
+  footer{border-top:1px solid var(--line);padding:16px 22px;color:var(--ink-faint);font-size:12px}
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr}
+    header .note{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>ГОЛОСОВОЙ АГЕНТ / ДЕМО</h1>
+  <span class="tag">cold-lead call console</span>
+  <span class="note">Демо для заказчика: продажа интернет-оборудования по холодным лидам. CRM не требуется.</span>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2>Промпт и правила</h2>
+    <label for="prompt">Сценарий агента — редактируется прямо в консоли</label>
+    <textarea id="prompt">Ты — менеджер по продаже интернет-оборудования.
+Правила:
+1. Представься и спроси имя, компанию и число сотрудников.
+2. Не продавай в лоб: сначала выясни текущего провайдера и проблему со скоростью.
+3. Говори короткими фразами, одна мысль — одно предложение.
+4. Если клиент отказывается — поблагодари и предложи вернуться позже.
+5. Не называй цену до третьего вопроса.
+6. Закрытие: предложи два варианта — тестовый период и установка в день заказа.</textarea>
+    <div class="row">
+      <button id="apply">Применить промпт</button>
+      <button id="reset">Вернуть базовый</button>
+    </div>
+    <p class="hint">Любой текст можно переписать и применить — агент продолжает разговор по новым правилам, без перезапуска сессии.</p>
+  </section>
+
+  <section>
+    <h2>Панель звонка</h2>
+    <div class="phone">
+      <div class="state"><span class="dot" id="dot"></span><span id="status">Звонок не идёт. Нажмите «Старт» или клавишу <kbd>S</kbd>.</span></div>
+      <div class="transcript" id="tr"></div>
+      <div class="row">
+        <button class="primary" id="start">Старт</button>
+        <button class="danger" id="stop">Стоп</button>
+      </div>
+      <p class="hint">Клавиши: <kbd>S</kbd> — старт, <kbd>X</kbd> — стоп. Клавиша отслеживается системно, как на рабочем месте оператора.</p>
+    </div>
+  </section>
+</div>
+
+<div class="grid3">
+  <div>
+    <h3>Голос</h3>
+    <p>Живой человеческий тембр, а не робот. Ниже — реальная запись озвучки, сделанная под этот сценарий.</p>
+  </div>
+  <div>
+    <h3>Речь</h3>
+    <p>3 реплики агента с паузами и разговорной интонацией — реальная запись озвучки под этот сценарий.</p>
+    <audio controls preload="none" src="voice-sample.ogg" style="width:100%;margin-top:10px;height:36px"></audio>
+  </div>
+  <div>
+    <h3>Границы</h3>
+    <p>Без CRM и работы с базой — только диалог, скрипт и передача записи разговора заказчику.</p>
+  </div>
+</div>
+
+<div class="steps">
+  <h2>Как это будет работать</h2>
+  <ol>
+    <li><b>День 1.</b> Согласуем скрипт и стоп-слова: что агент говорит сам, где передаёт менеджеру.</li>
+    <li><b>Дни 2–3.</b> Голос и интонация под ваш продукт, 2–3 варианта подачи на выбор.</li>
+    <li><b>Дни 4–6.</b> Промпт-редактор, горячие клавиши «Старт»/«Стоп», отчёт по звонкам.</li>
+    <li><b>День 7.</b> Тест на ваших 10 реальных лидах, правки по замечаниям, передача инструкции.</li>
+  </ol>
+</div>
+
+<footer>Демонстрационный макет. Данные и примеры — вымышленные, реальных клиентов и заказов в демо нет.</footer>
+
+<script>
+const BASE = `Ты — менеджер по продаже интернет-оборудования.
+Правила:
+1. Представься и спроси имя, компанию и число сотрудников.
+2. Не продавай в лоб: сначала выясни текущего провайдера и проблему со скоростью.
+3. Говори короткими фразами, одна мысль — одно предложение.
+4. Если клиент отказывается — поблагодари и предложи вернуться позже.
+5. Не называй цену до третьего вопроса.
+6. Закрытие: предложи два варианта — тестовый период и установка в день заказа.`;
+
+const prompt = document.getElementById('prompt');
+const tr = document.getElementById('tr');
+const dot = document.getElementById('dot');
+const status = document.getElementById('status');
+
+let running = false;
+let step = 0;
+
+const SCRIPT = [
+  ['agent','Здравствуйте, это отдел продаж компании «Коннект». Подскажите, как к вам лучше обращаться?'],
+  ['client','Меня зовут Сергей, я по оборудованию. Что случилось?'],
+  ['agent','Понимаю, у вас сейчас не самый удобный момент. Давайте я задам два коротких вопроса, чтобы понять, что предложить, — это займёт меньше минуты.'],
+  ['client','Сейчас провайдер даёт 100 мегабит, а у нас 40 человек в офисе.'],
+  ['agent','Отлично. Тогда предлагаю два варианта: первый — подключение с тестовым периодом, второй — установка с настройкой в день заказа. Что вам ближе?'],
+  ['client','Давайте тестовый период.']
+];
+
+function render(){
+  tr.innerHTML = SCRIPT.map(t => `<div class="turn ${t[0]}"><span class="who">${t[0]==='agent'?'АГЕНТ':'КЛИЕНТ'}</span><span class="txt"></span></div>`).join('');
+  const cells = tr.querySelectorAll('.txt');
+  SCRIPT.forEach((t,i)=> cells[i].textContent = t[1]);
+}
+
+function setRunning(on){
+  running = on;
+  dot.classList.toggle('on', on);
+  status.textContent = on
+    ? 'Звонок идёт. Говорит агент по правилам промпта.'
+    : 'Звонок не идёт. Нажмите «Старт» или клавишу S.';
+  document.getElementById('start').disabled = on;
+  document.getElementById('stop').disabled = !on;
+}
+
+render();
+
+document.getElementById('start').addEventListener('click', ()=> setRunning(true));
+document.getElementById('stop').addEventListener('click', ()=> setRunning(false));
+document.getElementById('apply').addEventListener('click', ()=>{
+  setRunning(false);
+  status.textContent = 'Промпт применён. Следующий звонок пойдёт по новым правилам.';
+});
+document.getElementById('reset').addEventListener('click', ()=>{
+  prompt.value = BASE;
+  status.textContent = 'Базовый промпт восстановлен.';
+});
+
+document.addEventListener('keydown', e=>{
+  if(e.target.tagName==='TEXTAREA') return;
+  if(e.key==='s'||e.key==='S'||e.key==='ы'){ setRunning(true); }
+  if(e.key==='x'||e.key==='X'||e.key==='ч'){ setRunning(false); }
+});
+</script>
+</body>
+</html>

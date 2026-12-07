@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMM-контент для финтех-проекта — демо контент-плана</title>
+<style>
+:root{
+  --bg:#0e1116; --surface:#161b22; --fg:#eef2f6; --muted:#98a4b3; --border:#252c36;
+  --accent:#38bdf8; --accent-on:#04121c; --radius:4px; --sp:24px;
+  --font-head:"PT Serif Caption","Georgia",serif; --font-body:"Golos Text","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.65}
+.wrap{max-width:1060px;margin:0 auto;padding:0 var(--sp)}
+header{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,4.8vw,48px);max-width:17ch}
+h2{font-size:clamp(22px,3.2vw,32px);margin:52px 0 18px}
+h3{font-size:18px;margin:0 0 8px}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--accent);margin:0 0 14px}
+.lede{color:var(--muted);font-size:17px;max-width:60ch;margin:18px 0 0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.num{font-family:var(--font-head);font-size:30px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);margin:0 8px 8px 0}
+.post{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:0 0 14px}
+.post .ch{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.post h3{margin:0 0 8px}
+.post p{margin:0 0 10px;color:var(--muted)}
+.hook{color:var(--fg);font-style:italic}
+.metric{font-family:var(--font-head);font-size:24px;color:var(--fg)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:5px 0;color:var(--muted)}
+li b{color:var(--fg)}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted)}
+footer{padding:46px 0;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-on);padding:13px 20px;border-radius:var(--radius);text-decoration:none;font-weight:600}
+@media (max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+@media (max-width:480px){.wrap{padding:0 16px}th,td{padding:9px 7px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Демо · SMM для финтех-проекта</p>
+  <h1>Контент-план финтех-проекта: 24 единицы в месяц, 4 площадки</h1>
+  <p class="lede">Пример месячной сетки для сервиса с платёжными продуктами: рубрики, форматы под каждую площадку, готовые тексты трёх публикаций, механики вовлечения и метрики, по которым я оцениваю контент. Названия продукта в примере заменены на нейтральные.</p>
+  <p style="margin-top:20px"><span class="tag">VK</span><span class="tag">Telegram</span><span class="tag">Дзен</span><span class="tag">YouTube Shorts</span><span class="tag">контент-маркетинг</span></p>
+</header>
+
+<section>
+  <h2>Рубрикатор</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">40%</div><h3>Разборы и объяснения</h3><p>Как устроен продукт, разбор рисков, частые вопросы без воды. Ядро доверия в финтехе.</p></div>
+    <div class="card"><div class="num">25%</div><h3>Практика и инструкции</h3><p>Пошаговые разборы: как подключить, как проверить, как защитить счёт. Дают сохранения и репосты.</p></div>
+    <div class="card"><div class="num">20%</div><h3>Механики и активности</h3><p>Разбор кейса клиента, мини-челлендж, разборы отзывов. Задача — комментарии и заявки.</p></div>
+    <div class="card"><div class="num">15%</div><h3>Тренды и новости отрасли</h3><p>Комментарий к изменениям — не перепечатка новости, а свой вывод для пользователя продукта.</p></div>
+    <div class="card"><h3>Тон</h3><p>Спокойно, без обещаний «доход гарантирован». В финтехе любая незаявленная гарантия — репутационный и юридический риск.</p></div>
+    <div class="card"><h3>Визуал</h3><p>Один шаблон, три формата: карточка-разбор, карусель-шаги, вертикальное видео. Никаких стоковых «бизнес-людей».</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Три готовых публикации из плана</h2>
+
+  <div class="post">
+    <p class="ch">Telegram · практика</p>
+    <h3>Как проверить, что счёт не трогают: 4 шага за 10 минут</h3>
+    <p class="hook">Хук: «Если вы открываете приложение только проверить баланс — вот что смотреть в первую очередь».</p>
+    <p>Разбор по шагам: уведомления о входе, лимиты на переводы, подтверждение операций, журнал действий. Каждый шаг — отдельный кадр-карточка с коротким объяснением.</p>
+    <p>CTA: «Сохраните чек-лист и сверьте со своим счётом — если что-то расходится, напишите в поддержку, разберёмся». Без давления и без обещаний инвестиций.</p>
+  </div>
+
+  <div class="post">
+    <p class="ch">VK · разбор</p>
+    <h3>Комиссия: из чего складывается и как её посчитать заранее</h3>
+    <p class="hook">Хук: «Комиссия удивляет не сама сумма, а то, что её нельзя было увидеть до перевода».</p>
+    <p>Карусель из 6 карточек: пример расчёта на трёх суммах, какие параметры влияют на итог, где в интерфейсе показан расчёт до подтверждения. Без конкретных тарифов — под ваш прайс на момент публикации.</p>
+    <p>CTA: вопрос в комментариях «какой чек вы хотите разобрать» — это и есть источник тем для следующих постов.</p>
+  </div>
+
+  <div class="post">
+    <p class="ch">YouTube Shorts · механика</p>
+    <h3>30 секунд: как за 60 секунд проверить три вещи в приложении</h3>
+    <p class="hook">Хук: «Показываю на экране — что я проверяю в первую очередь, когда открываю приложение».</p>
+    <p>Формат: один длинный план + субтитры, без лишней музыки. Задача — досмотры и репосты в личные сообщения, а также комментарии «а я проверил вот это — и у меня так».</p>
+    <p>CTA: «Покажите в комментариях свой чек-лист — соберу лучшие в один ролик».</p>
+  </div>
+</section>
+
+<section>
+  <h2>Механики вовлечения и удержания</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Еженедельный формат</h3>
+      <ul>
+        <li><b>Разбор отзыва подписчика</b> — клиентский вопрос становится постом и роликом, автор получает упоминание</li>
+        <li><b>Чек-лист в закреплённом сообщении</b> — метрика сохранений и переходов из закрепа</li>
+        <li><b>Прямой эфир-разбор</b> — 25 минут, ответы на вопросы из комментариев, запись в Telegram</li>
+        <li><b>Сторис-опрос «что разобрать дальше»</b> — контент-план корректируется по спросу, а не по ощущениям</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Что автоматизирую</h3>
+      <ul>
+        <li>Базовые автоответы на типовые вопросы в личных сообщениях и в комментариях</li>
+        <li>Промпты для генерации черновиков постов, которые я затем переписываю и проверяю по фактам</li>
+        <li>Еженедельный отчёт по форматам: охват, сохранения, комментарии, переходы, заявки</li>
+        <li>Регламент оформления: единый шаблон карточек и обложек</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Метрики, по которым оцениваю контент</h2>
+  <table>
+    <tr><th>Метрика</th><th>Что показывает</th><th>Решение по итогу</th></tr>
+    <tr><td>Охват и показы</td><td>Доступность площадки, качество обложки и заголовка</td><td>Меняем первую строку и визуал</td></tr>
+    <tr><td>Сохранения и репосты</td><td>Полезность и «пересылаемость»</td><td>Усиливаем формат-чеклист</td></tr>
+    <tr><td>Комментарии</td><td>Тема попала в боль аудитории</td><td>Берём вопрос в следующий контент</td></tr>
+    <tr><td>Переходы в продукт</td><td>Работает ли контент на заявки</td><td>Переносим формулировку в CTA публикации</td></tr>
+    <tr><td>Доля новых подписчиков</td><td>Растёт ли канал, а не только просмотры</td><td>Правим рубрикатор</td></tr>
+  </table>
+  <p class="note" style="margin-top:18px">Конкретные цифры роста на первом месяце называть нельзя — их нет. Ориентир по плану: за месяц — 24 единицы контента, 4 площадки, еженедельный отчёт и план на следующий месяц с учётом того, что зашло. Реальные результаты появятся после первого месяца работы.</p>
+</section>
+
+<section>
+  <h2>Формат работы</h2>
+  <div class="grid g3">
+    <div class="card"><h3>1–3 день</h3><p>Аудит площадок, рубрикатор, форматы, доступ к статистике и кабинетам.</p></div>
+    <div class="card"><h3>4–10 день</h3><p>Первая неделя публикаций: 6 единиц, тест трёх форматов, замер базовых метрик.</p></div>
+    <div class="card"><h3>11–30 день</h3><p>Регулярный ритм 24 единицы, корректировка по данным, отчёт и план на следующий месяц.</p></div>
+  </div>
+  <p style="margin-top:22px"><a class="cta" href="#">Обсудить старт</a></p>
+</section>
+
+</div>
+<footer>
+  <div class="wrap" style="padding:0">
+    <p>Демо-пример контент-плана для финтех-проекта. Названия продукта, площадок и цифры — демонстрационные; на вашем проекте рубрики и форматы собираются под ваш продукт и аудиторию.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контент-план и Reels для авторского блога — демо</title>
+<style>
+:root{
+  --bg:#fbf7f4; --surface:#ffffff; --fg:#241f1c; --muted:#6f655f; --border:#e7ddd7;
+  --accent:#8c2f4a; --accent-on:#ffffff;
+  --radius:2px; --sp:24px;
+  --font-head:"Piazzolla","Georgia",serif; --font-body:"Golos Text","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--sp)}
+header{padding:56px 0 40px;border-bottom:1px solid var(--border)}
+h1,h2,h3{font-family:var(--font-head);font-weight:500;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,52px);max-width:16ch}
+h2{font-size:clamp(24px,3.4vw,34px);margin:56px 0 20px}
+h3{font-size:19px;margin:0 0 8px}
+.lede{color:var(--muted);font-size:18px;max-width:58ch;margin:20px 0 0}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--accent);margin:0 0 14px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);margin:0 8px 8px 0}
+.num{font-family:var(--font-head);font-size:28px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.hook{font-family:var(--font-head);font-size:18px;color:var(--fg)}
+.note{border-left:3px solid var(--accent);padding:6px 0 6px 16px;color:var(--muted)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0}
+footer{padding:56px 0;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-on);padding:14px 22px;border-radius:var(--radius);text-decoration:none;font-weight:500}
+@media (max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+@media (max-width:480px){.wrap{padding:0 16px}header{padding:36px 0 28px}table{font-size:14px}th,td{padding:10px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Демо-пример · контент для авторского блога</p>
+  <h1>Контент-план блога о похудении и привычках: 36 Reels и постов за месяц</h1>
+  <p class="lede">Рабочая сетка на месяц для женственного блога о личном пути, нутрициологии и повседневных привычках. Каждая единица — с идеей, хуком первых 3 секунд, структурой и подписью. Это пример того, как я веду блог с нуля и подгоняю объём под бюджет.</p>
+  <p style="margin-top:20px"><span class="tag">Reels</span><span class="tag">сторис</span><span class="tag">обложки</span><span class="tag">подписи</span><span class="tag">план на месяц</span></p>
+</header>
+
+<section>
+  <h2>Как устроен месяц</h2>
+  <div class="grid g3">
+    <div class="card"><div class="num">36</div><h3>единиц контента</h3><p>24 Reels, 8 постов-каруселей, 4 обложки-highlights. Ровно столько, чтобы блог жил, а не «выдавал пачку» постов раз в месяц.</p></div>
+    <div class="card"><div class="num">12</div><h3>сценариев в неделю</h3><p>Готовые сценарии приходят пачкой: съёмка без перезаписей, монтаж по чек-листу, публикация по расписанию.</p></div>
+    <div class="card"><div class="num">1</div><h3>рубрикатор</h3><p>Пять рубрик с разной частотой: личное, практика, разбор, закулисье, наработки. Всё, что вы снимаете, попадает в одну из них.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Примеры карточек плана</h2>
+  <table>
+    <tr><th>Неделя</th><th>Формат</th><th>Хук первых 3 секунд</th><th>Суть</th></tr>
+    <tr><td>1</td><td>Reels</td><td class="hook">«39 кг за полтора года — и ни одного волшебного способа»</td><td>Личная история без давления: что менялось постепенно, что не работало.</td></tr>
+    <tr><td>1</td><td>Пост-карусель</td><td class="hook">«5 привычек, которые я перестала делать, когда перестала худеть»</td><td>Разбор с обратной связью: что сработало, а что было ловушкой.</td></tr>
+    <tr><td>2</td><td>Reels</td><td class="hook">«Что я ела в обычный будний день — без подсчёта калорий»</td><td>Бытовая сцена: завтрак, обед, перекус. Оговорка: личный опыт, не рекомендация.</td></tr>
+    <tr><td>2</td><td>Сторис</td><td class="hook">Опрос + «расскажите, какой пункт даётся вам тяжелее всего»</td><td>Вовлечение через опрос и ответы в следующем Reels.</td></tr>
+    <tr><td>3</td><td>Reels</td><td class="hook">«Одна фраза, из-за которой я пересмотрела свой подход к еде»</td><td>Концепт, который цепляет: про границы и «не могу».</td></tr>
+    <tr><td>3</td><td>Обложка</td><td class="hook">—</td><td>Highligts: путь, привычки, еда, тело, вопросы. Обложки в одной сетке.</td></tr>
+    <tr><td>4</td><td>Reels</td><td class="hook">«Ответ на вопрос, который приходит чаще всего»</td><td>Работа с комментариями: берём реальный вопрос и разбираем.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Что входит в работу</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Контент и тексты</h3>
+      <ul>
+        <li>Рубрикатор и план на месяц с привязкой к вашим исходникам</li>
+        <li>Сценарии Reels: хук, покадровый план, текст на экране, звук</li>
+        <li>Подписи постов и тексты для сторис</li>
+        <li>Обложки-highlights в единой сетке</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Монтаж и публикация</h3>
+      <ul>
+        <li>Монтаж Reels из ваших материалов: темп, субтитры, музыка, обложка</li>
+        <li>Публикация по расписанию после вашего согласования</li>
+        <li>Сбор откликов в комментариях — отвечаю за вас</li>
+        <li>Еженедельный отчёт: что вышло, что зашло, что меняем</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Принципы, которые я держу</h2>
+  <div class="grid g2">
+    <div class="card note">
+      <p style="margin:0">Опыт — отдельно, рекомендации — отдельно. Никаких обещаний «минус 10 кг за месяц» и советов, которые опасны без врача. Формулировки про нутрициологию всегда помечены как личный опыт.</p>
+    </div>
+    <div class="card note">
+      <p style="margin:0">Согласование перед публикацией. Каждый ролик и пост вы смотрите до выхода; правки — в течение 24 часов. Ваш личный контент не выходит за рамки проекта.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Формат работы</h2>
+  <table>
+    <tr><th>Этап</th><th>Что происходит</th><th>Срок</th></tr>
+    <tr><td>Знакомство</td><td>Созвон 30 минут, разбор ваших материалов и рубрик</td><td>1 день</td></tr>
+    <tr><td>Пробный месяц</td><td>Оплачиваемый пробный: план, 12 Reels, 8 постов, 4 обложки</td><td>30 дней</td></tr>
+    <tr><td>Дальше</td><td>Регулярный объём 36 единиц в месяц, оплата помесячно</td><td>по согласованию</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Стоимость</h2>
+  <div class="grid g2">
+    <div class="card"><h3>Пробный месяц — 16 000 ₽</h3><p>12 Reels, 8 постов, 4 обложки, план, отчёт. Первый месяц — оплачиваемый, чтобы обе стороны понимали ритм.</p></div>
+    <div class="card"><h3>Регулярный объём — от 20 000 ₽ в месяц</h3><p>36 единиц контента, публикация по расписанию, ответы в комментариях, отчёт по каждой неделе.</p></div>
+  </div>
+  <p style="margin-top:24px"><a class="cta" href="#">Обсудить объём и даты</a></p>
+</section>
+
+</div>
+<footer>
+  <div class="wrap" style="padding:0">
+    <p>Демо-страница подготовлена как пример контент-плана для авторского блога. Имена, цифры и сроки в примере — демонстрационные и подставляются под ваш проект.</p>
+  </div>
+</footer>
+</body>
+</html>

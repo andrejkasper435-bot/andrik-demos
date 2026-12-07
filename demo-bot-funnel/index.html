@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram-бот для воронки из комментариев — демо схемы</title>
+<style>
+:root{--bg:#101318;--surface:#171c23;--fg:#eef2f6;--muted:#93a1b0;--border:#242c36;--accent:#3ddc97;--accent-on:#04150e;--radius:6px;
+--font-head:"Golos Text","Helvetica Neue",Arial,sans-serif;--font-body:"Golos Text","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.6;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:48px 0 32px;border-bottom:1px solid var(--border)}
+h1,h2{font-family:var(--font-head);line-height:1.2;margin:0}
+h1{font-size:clamp(26px,4.4vw,42px);max-width:20ch}
+h2{font-size:clamp(20px,2.8vw,28px);margin:48px 0 16px}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--accent);margin:0 0 12px}
+.lede{color:var(--muted);max-width:62ch}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.step{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.bubble{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin:0 0 10px;font-size:15px}
+.bubble.out{background:#1b2b3a;border-color:#2a4256}
+.bubble .who{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-on);padding:12px 18px;border-radius:var(--radius);font-weight:600;text-decoration:none}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:15px}
+th,td{padding:11px 13px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted)}
+footer{padding:40px 0;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+@media (max-width:780px){.flow{grid-template-columns:1fr}}
+@media (max-width:480px){.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">Демо · Telegram-бот воронки из комментариев</p>
+  <h1>Бот, который ловит комментарий под постом и ведёт в PDF</h1>
+  <p class="lede">Схема двух веток: из комментария под публикацией — заявка и материалы; из личных сообщений — повторный контакт и напоминание. Ниже — логика веток, вопросы, PDF на выходе и таблица сценариев.</p>
+</header>
+
+<section>
+  <h2>Ветка 1: из комментария под постом</h2>
+  <div class="flow">
+    <div>
+      <div class="bubble"><span class="who">Комментарий под постом</span>«Нужен гайд по заявкам, как оформить?»</div>
+      <div class="bubble out"><span class="who">Бот в комментариях</span>Гайд по заявкам пришлю здесь. Оставьте рабочую почту — пришлю PDF и приглашение в чат.</div>
+      <div class="bubble"><span class="who">Пользователь</span>«ivan@example.com»</div>
+      <div class="bubble out"><span class="who">Бот в личных сообщениях</span>Отправил PDF «Заявки: как оформить» (12 страниц). Остались вопросы по разделу 4?</div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><span class="step">Шаг 1</span><h3>Перехват комментария</h3><p>Бот отслеживает комментарии под конкретными публикациями и отвечает автоматически, если нет ответа от администратора в течение 3 минут.</p></div>
+      <div class="card" style="margin-bottom:12px"><span class="step">Шаг 2</span><h3>Сбор контакта</h3><p>Один вопрос за раз: почта. Дальше — согласие на рассылку и имя. Всё фиксируется в таблице заявок.</p></div>
+      <div class="card"><span class="step">Шаг 3</span><h3>Выдача PDF</h3><p>Материал уходит в личные сообщения, в таблицу пишется факт выдачи — это видно в отчёте, а не в ощущениях.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Ветка 2: из личных сообщений</h2>
+  <div class="flow">
+    <div>
+      <div class="bubble out"><span class="who">Бот</span>Привет! Вы получили гайд по заявкам. Что полезнее: разбор 3 ошибок в оформлении или шаблон договора?</div>
+      <div class="bubble"><span class="who">Пользователь</span>«Ошибки»</div>
+      <div class="bubble out"><span class="who">Бот</span>Готово, отправил разбор и шаблон. Остались вопросы по заявкам?</div>
+      <div class="bubble out"><span class="who">Бот · через 2 дня</span>Вернёмся к заявкам? Отправили инструкцию — осталось заполнить.</div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px"><span class="step">Шаг 1</span><h3>Квалификация</h3><p>Два вопроса с кнопками: «ошибки» или «шаблон». Ответ определяет, какой файл отправить.</p></div>
+      <div class="card" style="margin-bottom:12px"><span class="step">Шаг 2</span><h3>Мягкое касание</h3><p>Одно напоминание через 48 часов, второе — только если был открыт диалог. Больше двух касаний не делаю.</p></div>
+      <div class="card"><span class="step">Шаг 3</span><h3>Переход в заявку</h3><p>Когда человек задаёт вопрос по оплате или срокам — чек-лист заявки и кнопка «Связаться с менеджером».</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Что на выходе у клиента</h2>
+  <table>
+    <tr><th>Документ</th><th>Содержание</th><th>Формат</th></tr>
+    <tr><td>Материал 1 (основной)</td><td>PDF с инструкцией по заявкам: разбор по шагам, примеры, чек-лист</td><td>PDF, 12 страниц</td></tr>
+    <tr><td>Материал 2 (дополнительный)</td><td>Разбор 3 типовых ошибок + шаблон договора</td><td>PDF, 6 страниц</td></tr>
+    <tr><td>Таблица заявок</td><td>Имя, контакт, источник (пост/личное сообщение), дата, факт выдачи PDF, статус</td><td>Google Sheets, доступ по ссылке</td></tr>
+    <tr><td>Схема бота</td><td>Этот документ: две ветки, вопросы, касания</td><td>PDF + текст</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Сценарии и обработка</h2>
+  <table>
+    <tr><th>Событие</th><th>Действие бота</th></tr>
+    <tr><td>Комментарий с ключевым словом</td><td>Ответ-приглашение в комментариях, если админ молчит 3 минуты</td></tr>
+    <tr><td>Пользователь дал почту</td><td>Отправка PDF в личные сообщения, запись в таблицу заявок</td></tr>
+    <tr><td>Кнопка «ошибки» / «шаблон»</td><td>Выбор материала, отправка, фиксация в таблице</td></tr>
+    <tr><td>Нет ответа 48 часов</td><td>Одно напоминание; второе — не отправляется</td></tr>
+    <tr><td>Вопрос про оплату или сроки</td><td>Чек-лист заявки и кнопка связи с менеджером</td></tr>
+    <tr><td>Неизвестное сообщение</td><td>Переадресация менеджеру, ответ клиенту — «уточню и вернусь»</td></tr>
+  </table>
+  <p class="note" style="margin-top:18px">Бот работает на Telegram Bot API без внешних сервисов; данные заявок — в Google Sheets. Отчёты: сколько комментариев обработано, сколько PDF выдано, сколько заявок дошло до менеджера — раз в неделю.</p>
+</section>
+
+<section style="padding:34px 0 10px">
+  <h2>Сроки и стоимость</h2>
+  <table>
+    <tr><th>Этап</th><th>Что делаю</th><th>Срок</th></tr>
+    <tr><td>1</td><td>Согласование текстов, вопросов и материалов</td><td>1 день</td></tr>
+    <tr><td>2</td><td>Разработка обеих веток, тест на тестовом канале</td><td>2 дня</td></tr>
+    <tr><td>3</td><td>Подключение таблицы заявок, PDF, передача прав и инструкции</td><td>1 день</td></tr>
+    <tr><td>4</td><td>Тест на боевом канале, отладка, отчёт по воронке</td><td>1 день</td></tr>
+  </table>
+  <p style="margin-top:22px"><a class="btn" href="#">Обсудить задачу</a></p>
+</section>
+</div>
+<footer><div class="wrap" style="padding:0"><p>Демонстрационный пример схемы Telegram-бота для воронки из комментариев. Названия материалов и разделов — демонстрационные; структура веток и таблица сценариев — рабочая.</p></div></footer>
+</body>
+</html>
